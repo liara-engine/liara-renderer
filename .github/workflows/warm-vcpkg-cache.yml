@@ -1,0 +1,25 @@
+name: warm-vcpkg-cache
+
+# Keeps the vcpkg cache of `main` filled, the only one a new pull request can restore.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/warm-vcpkg-cache.yml
+      - vcpkg.json
+      - vcpkg-configuration.json
+  workflow_dispatch:
+
+concurrency:
+  group: warm-vcpkg-cache-${{ github.ref }}
+
+permissions:
+  contents: read
+
+jobs:
+  warm:
+    uses: liara-engine/.github/.github/workflows/reusable-warm-vcpkg-cache.yml@v2
+    with:
+      module: liara-renderer
+      github-repo-version: v2
